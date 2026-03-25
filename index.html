@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,'Segoe UI',sans-serif);color:var(--color-text-primary);background:transparent;font-size:15px;line-height:1.7}
+.container{max-width:900px;margin:0 auto;padding:20px 16px}
+h1{font-size:22px;font-weight:500;margin-bottom:4px;color:var(--color-text-primary)}
+.subtitle{font-size:13px;color:var(--color-text-secondary);margin-bottom:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.tab{padding:6px 14px;border-radius:var(--border-radius-md,8px);border:1px solid var(--color-border-tertiary);cursor:pointer;font-size:13px;background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .18s}
+.tab.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:transparent}
+.section{display:none}
+.section.active{display:block}
+.card{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg,12px);padding:20px;margin-bottom:18px}
+.card h2{font-size:17px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary)}
+.card h3{font-size:15px;font-weight:500;margin:14px 0 6px;color:var(--color-text-primary)}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:500;margin-bottom:10px}
+.badge-structural{background:#E1F5EE;color:#085041}
+.badge-creational{background:#E6F1FB;color:#0C447C}
+.badge-behavioral{background:#FAEEDA;color:#633806}
+p{margin-bottom:8px;color:var(--color-text-secondary);font-size:14px}
+ul{margin-left:18px;color:var(--color-text-secondary);font-size:14px}
+li{margin-bottom:4px}
+.highlight{background:var(--color-background-tertiary);border-left:3px solid var(--color-border-primary);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px;color:var(--color-text-secondary)}
+.uml-wrap{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:8px;padding:16px;margin-top:12px;overflow-x:auto}
+.players-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.players-table th{text-align:left;padding:8px 10px;border-bottom:2px solid var(--color-border-secondary);color:var(--color-text-primary);font-weight:500}
+.players-table td{padding:7px 10px;border-bottom:1px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.players-table tr:last-child td{border-bottom:none}
+.category-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:600px){.category-overview{grid-template-columns:1fr}}
+.cat-card{border-radius:10px;padding:14px;border:1px solid var(--color-border-tertiary)}
+.cat-s{background:#E1F5EE;border-color:#9FE1CB}
+.cat-c{background:#E6F1FB;border-color:#B5D4F4}
+.cat-b{background:#FAEEDA;border-color:#FAC775}
+.cat-card h3{font-size:14px;font-weight:500;margin-bottom:4px}
+.cat-s h3{color:#085041}
+.cat-c h3{color:#0C447C}
+.cat-b h3{color:#633806}
+.cat-card p{font-size:12px;margin:0}
+.cat-s p{color:#0F6E56}
+.cat-c p{color:#185FA5}
+.cat-b p{color:#854F0B}
+.example-box{background:var(--color-background-tertiary);border-radius:8px;padding:12px;margin:10px 0;font-size:13px;color:var(--color-text-secondary)}
+.example-box strong{color:var(--color-text-primary);font-weight:500}
+.q-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.answer-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--color-text-primary);color:var(--color-background-primary);font-size:11px;font-weight:500;text-align:center;line-height:22px;margin-right:6px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Design Patterns — ឯកសារពិនិត្យ</h1>
+<p class="subtitle">GoF Design Patterns ចំនួន 7 · UML + ការពន្យល់ជាភាសាខ្មែរ</p>
+
+<div class="category-overview">
+  <div class="cat-card cat-s">
+    <h3>Structural Patterns</h3>
+    <p>Object Composition<br>— រចនាសម្ព័ន្ធ Objects</p>
+  </div>
+  <div class="cat-card cat-c">
+    <h3>Creational Patterns</h3>
+    <p>Object Creation<br>— ការបង្កើត Objects</p>
+  </div>
+  <div class="cat-card cat-b">
+    <h3>Behavioral Patterns</h3>
+    <p>Object Communication<br>— ការទំនាក់ទំនង Objects</p>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('overview')">ទូទៅ</div>
+  <div class="tab" onclick="showTab('decorator')">1. Decorator</div>
+  <div class="tab" onclick="showTab('composite')">2. Composite</div>
+  <div class="tab" onclick="showTab('adapter')">3. Adapter</div>
+  <div class="tab" onclick="showTab('prototype')">4. Prototype</div>
+  <div class="tab" onclick="showTab('singleton')">5. Singleton</div>
+  <div class="tab" onclick="showTab('strategy')">6. Strategy</div>
+  <div class="tab" onclick="showTab('chain')">7. Chain of Resp.</div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="tab-overview" class="section active">
+<div class="card">
+  <h2>សំណួរ ១–៣: គោលបំណងចម្បងនៃ Design Patterns ៣ ក្រុម</h2>
+  <h3>១. Structural Design Patterns → Object Composition</h3>
+  <p>គោលបំណងចម្បងគឺ <strong>Object Composition</strong> — ការផ្សំ Classes ឬ Objects ចូលគ្នា ដើម្បីបង្កើតរចនាសម្ព័ន្ធ (structure) ធំ និងអាចប្រើប្រាស់បានល្អ។ Patterns នៅក្នុងក្រុមនេះ:</p>
+  <ul>
+    <li><strong>Decorator</strong> — បន្ថែមមុខងារ (functionality) ទៅ object ដោយមិនផ្លាស់ប្តូរ class ដើម</li>
+    <li><strong>Composite</strong> — ចាត់ objects ជា tree structure ដើម្បីដោះស្រាយ part-whole hierarchies</li>
+    <li><strong>Adapter</strong> — ធ្វើអោយ interface មិនឆបគ្នា អាចធ្វើការជាមួយគ្នាបាន</li>
+  </ul>
+  <h3>២. Creational Design Patterns → Object Creation</h3>
+  <p>គោលបំណងចម្បងគឺ <strong>Object Creation</strong> — ការគ្រប់គ្រងដំណើរការបង្កើត object ដោយមានភាពបត់បែន (flexibility) និងអាចប្ដូររូបតំណាង (abstract) ។</p>
+  <ul>
+    <li><strong>Prototype</strong> — clone object ដែលមានស្រាប់ ជំនួសការបង្កើតថ្មី</li>
+    <li><strong>Singleton</strong> — ធានាថា class មាន instance តែមួយប៉ុណ្ណោះ</li>
+  </ul>
+  <h3>៣. Behavioral Design Patterns → Object Communication</h3>
+  <p>គោលបំណងចម្បងគឺ <strong>Object Communication</strong> — ការគ្រប់គ្រងការទំនាក់ទំនង និងការបែងចែកទំនួលខុសត្រូវ រវាង objects ។</p>
+  <ul>
+    <li><strong>Strategy</strong> — ជ្រើសរើស algorithm នៅ runtime</li>
+    <li><strong>Chain of Responsibility</strong> — បញ្ជូន request តាម chain នៃ handlers</li>
+  </ul>
+</div>
+</div>
+
+<!-- DECORATOR -->
+<div id="tab-decorator" class="section">
+<div class="card">
+  <span class="badge badge-structural">Structural Pattern</span>
+  <h2>Decorator Pattern</h2>
+  <div class="q-label">សំណួរ ៤ — ផលប្រយោជន៍ក្នុងការបង្កើត Objects</div>
+  <p>Decorator Pattern អនុញ្ញាតឱ្យបន្ថែមមុខងារថ្មី (dynamic behavior) ទៅ object ដោយ <strong>មិនចាំបាច់ផ្លាស់ប្តូរ class ដើម</strong> ។ ផលប្រយោជន៍:</p>
+  <ul>
+    <li>ម្ចាស់ code គ្មានចាំបាច់ access</li>
+    <li>Open/Closed Principle — class បើកទទួលការពង្រីក ប៉ុន្តែបិទការកែប្រែ</li>
+    <li>អាចផ្សំ decorators ច្រើនស្រទាប់</li>
+  </ul>
+  <div class="example-box"><strong>ឧទាហរណ៍:</strong> កាហ្វេ ១ ពែង = ១០០០រ; បន្ថែម ទឹកដោះគោ = +៥០០រ; បន្ថែម ស្ករ = +២០០រ → Decorator ឱ្យយើងប្រើ <code>MilkDecorator(SugarDecorator(SimpleCoffee()))</code> ដោយមិនបង្កើត class ផ្សំជាច្រើន</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៥ — ស្ថានភាពពិតក្នុងជីវភាព</div>
+  <p>ក្នុងហាងកាហ្វេ: មានកាហ្វេមូលដ្ឋាន ហើយអតិថិជនស្នើបន្ថែម ទឹកដោះគោ / ស្ករ / ក្រែម ។ ជំនួសការបង្កើត class <code>CoffeeWithMilkAndSugar</code>, <code>CoffeeWithCream</code>... (រាប់រយ class!) → Decorator ដោះស្រាយបានអស់</p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៦ — គោលបំណង និងការប្រើប្រាស់</div>
+  <div class="highlight">Decorator Pattern ប្រើដើម្បីបន្ថែម behavior ថ្មី ដោយ wrap object ក្នុង decorator object ។ ល្អជាង inheritance ព្រោះបត់បែន និងអាចផ្សំបានតាមដឹងចិត្ត</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៧ — ឈ្មោះ Pattern សម្រាប់ "បន្ថែមមុខងារដោយមិនផ្លាស់ប្ដូរ class ដើម"</div>
+  <p>→ <strong>Decorator Pattern</strong></p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៨ — UML Class Diagram</div>
+  <div class="uml-wrap" id="uml-decorator"></div>
+  <h3>Players (អ្នកដើរតួ)</h3>
+  <table class="players-table">
+    <tr><th>អ្នកដើរតួ</th><th>តួនាទី</th></tr>
+    <tr><td>Component (interface)</td><td>កំណត់ interface ដែល ConcreteComponent និង Decorators ត្រូវ implement</td></tr>
+    <tr><td>ConcreteComponent</td><td>Object ដើមដែលត្រូវការបន្ថែមមុខងារ</td></tr>
+    <tr><td>Decorator (abstract)</td><td>រក្សា reference ទៅ Component និង implement interface</td></tr>
+    <tr><td>ConcreteDecorator</td><td>បន្ថែមមុខងារជាក់លាក់ ដូចជា MilkDecorator, SugarDecorator</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- COMPOSITE -->
+<div id="tab-composite" class="section">
+<div class="card">
+  <span class="badge badge-structural">Structural Pattern</span>
+  <h2>Composite Pattern</h2>
+  <div class="q-label">សំណួរ ៤ — ផលប្រយោជន៍ក្នុងការបង្កើត Objects</div>
+  <p>Composite Pattern ឱ្យយើង treat <strong>individual objects</strong> និង <strong>compositions of objects</strong> ដូចគ្នា ។ ផលប្រយោជន៍:</p>
+  <ul>
+    <li>Client code ធ្វើការជាមួយ tree structure ដោយមិនចាំបាច់ដឹងថា node ណាជា leaf ឬ composite</li>
+    <li>ងាយស្រួលបន្ថែម element ថ្មី</li>
+    <li>Recursive structure ងាយស្រួលគ្រប់គ្រង</li>
+  </ul>
+  <div class="example-box"><strong>ឧទាហរណ៍:</strong> ប្រព័ន្ធ file system — Folder អាចមាន Files ឬ Folders ទៀត ។ ការ <code>getSize()</code> ត្រឡប់ size នៃ file ជា leaf ឬ sum of sizes ជា composite</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៥ — ស្ថានភាពពិតក្នុងជីវភាព</div>
+  <p>ក្នុងអង្គភាព/ក្រុមហ៊ុន: CEO → Managers → Employees → Tree hierarchy ។ ការ <code>getSalary()</code> សម្រាប់ CEO ត្រូវ sum salaries ចុះក្រោមមក ។ Composite ដោះស្រាយដោយ recursive</p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៦ — គោលបំណង និងការប្រើប្រាស់</div>
+  <div class="highlight">Composite Pattern ប្រើក្នុង tree structure ។ Leaf nodes គ្មាន children ។ Composite nodes មាន children ហើយ delegate operations ចុះក្រោម</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៧ — ឈ្មោះ Pattern សម្រាប់ "ចាត់ objects ជា part-whole hierarchy"</div>
+  <p>→ <strong>Composite Pattern</strong></p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៨ — UML Class Diagram</div>
+  <div class="uml-wrap" id="uml-composite"></div>
+  <h3>Players (អ្នកដើរតួ)</h3>
+  <table class="players-table">
+    <tr><th>អ្នកដើរតួ</th><th>តួនាទី</th></tr>
+    <tr><td>Component (interface)</td><td>Interface រួម សម្រាប់ Leaf និង Composite</td></tr>
+    <tr><td>Leaf</td><td>Node ចុងក្រោយ គ្មាន children ។ implements behavior ពិតប្រាកដ</td></tr>
+    <tr><td>Composite</td><td>Node ដែលអាចមាន children ។ Delegate operations ទៅ children</td></tr>
+    <tr><td>Client</td><td>ប្រើ Component interface ដោយមិនដឹងថា Leaf ឬ Composite</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- ADAPTER -->
+<div id="tab-adapter" class="section">
+<div class="card">
+  <span class="badge badge-structural">Structural Pattern</span>
+  <h2>Adapter Pattern</h2>
+  <div class="q-label">សំណួរ ៤ — ផលប្រយោជន៍ក្នុងការបង្កើត Objects</div>
+  <p>Adapter Pattern ធ្វើជា "ស្ថានីយ" (bridge) រវាង interfaces ២ ដែលឆបគ្នាមិនបាន ។ ផលប្រយោជន៍:</p>
+  <ul>
+    <li>ប្រើ code ចាស់ (legacy) ជាមួយ system ថ្មីបាន</li>
+    <li>ប្រើ third-party library ដែល interface ខុសបាន</li>
+    <li>Single Responsibility: ដោះស្រាយការប្ដូររូបតំណាង interface នៅ adapter</li>
+  </ul>
+  <div class="example-box"><strong>ឧទាហរណ៍:</strong> adapter ភ្លើងអគ្គិសនីពី EU (220V round plug) → US (110V flat plug) ។ ក្នុង software: XML data API → JSON expected by client</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៥ — ស្ថានភាពពិតក្នុងជីវភាព</div>
+  <p>ក្នុងការទទួលយក payment: System ចាស់ប្រើ <code>ChargeMoney(amount)</code> ប៉ុន្តែ PayPal API ថ្មីប្រើ <code>processPayment(transactionId, amount)</code> → Adapter ប្ដូរ call ដោយ client code មិនចាំបាច់ប្ដូរ</p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៦ — គោលបំណង និងការប្រើប្រាស់</div>
+  <div class="highlight">Adapter Pattern ប្ដូរ interface របស់ class ទៅ interface ដទៃ ដែល client ចង់បាន ។ ឱ្យ classes ឆបគ្នា (compatible) ទោះ interface ខុស</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៧ — ឈ្មោះ Pattern សម្រាប់ "ធ្វើ interface ឆប"</div>
+  <p>→ <strong>Adapter Pattern</strong></p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៨ — UML Class Diagram</div>
+  <div class="uml-wrap" id="uml-adapter"></div>
+  <h3>Players (អ្នកដើរតួ)</h3>
+  <table class="players-table">
+    <tr><th>អ្នកដើរតួ</th><th>តួនាទី</th></tr>
+    <tr><td>Target (interface)</td><td>Interface ដែល Client ចង់ប្រើ</td></tr>
+    <tr><td>Client</td><td>ប្រើ Target interface</td></tr>
+    <tr><td>Adaptee</td><td>Class ចាស់/ខាងក្រៅ ដែលមាន interface ដែលចង់ប្ដូររូប</td></tr>
+    <tr><td>Adapter</td><td>Implement Target interface ហើយ delegate ទៅ Adaptee</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- PROTOTYPE -->
+<div id="tab-prototype" class="section">
+<div class="card">
+  <span class="badge badge-creational">Creational Pattern</span>
+  <h2>Prototype Pattern</h2>
+  <div class="q-label">សំណួរ ៤ — ផលប្រយោជន៍ក្នុងការបង្កើត Objects</div>
+  <p>Prototype Pattern ឱ្យ clone object ដែលមានស្រាប់ ជំនួស <code>new</code> ។ ផលប្រយោជន៍:</p>
+  <ul>
+    <li>ចៀសវាងការ initialize object ម្ដងហើយម្ដងទៀត (expensive setup)</li>
+    <li>បង្កើត object ចម្លង (copy) ដោយមិនចាំបាច់ depend on class</li>
+    <li>អាចបង្កើត object ថ្មី ដែលស្ទើរដូច object ចាស់ ហើយ customize យ៉ាងលឿន</li>
+  </ul>
+  <div class="example-box"><strong>ឧទាហរណ៍:</strong> Game Character — ការ clone warrior character ដែល setup ហើយ (inventory, stats, skin) ជំនួស new Warrior() + setup lại ។ ក៏ប្រើក្នុង document template ផងដែរ</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៥ — ស្ថានភាពពិតក្នុងជីវភាព</div>
+  <p>ក្នុង Microsoft Word: ការ copy-paste paragraph ដែលមាន formatting ស្រាប់ → ជំនួស type lại ទាំងស្រុង (new object) ។ ក្នុង Adobe Photoshop: Duplicate layer</p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៦ — គោលបំណង និងការប្រើប្រាស់</div>
+  <div class="highlight">Prototype Pattern ប្រើ clone() method ដើម្បីចម្លង objects ។ ចែក Deep Copy (copy ទាំងស្រុង) និង Shallow Copy (copy reference)</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៧ — ឈ្មោះ Pattern សម្រាប់ "ចម្លង object ដែលមានស្រាប់"</div>
+  <p>→ <strong>Prototype Pattern</strong></p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៨ — UML Class Diagram</div>
+  <div class="uml-wrap" id="uml-prototype"></div>
+  <h3>Players (អ្នកដើរតួ)</h3>
+  <table class="players-table">
+    <tr><th>អ្នកដើរតួ</th><th>តួនាទី</th></tr>
+    <tr><td>Prototype (interface)</td><td>កំណត់ method <code>clone()</code></td></tr>
+    <tr><td>ConcretePrototype</td><td>Implement clone() ដើម្បីចម្លង object ខ្លួនឯង</td></tr>
+    <tr><td>Client</td><td>ស្នើ clone() ដើម្បីបង្កើត object ថ្មី</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- SINGLETON -->
+<div id="tab-singleton" class="section">
+<div class="card">
+  <span class="badge badge-creational">Creational Pattern</span>
+  <h2>Singleton Pattern</h2>
+  <div class="q-label">សំណួរ ៤ — ផលប្រយោជន៍ក្នុងការបង្កើត Objects</div>
+  <p>Singleton Pattern ធានាថា class មាន <strong>instance តែ ១ ប៉ុណ្ណោះ</strong> ។ ផលប្រយោជន៍:</p>
+  <ul>
+    <li>គ្រប់គ្រង shared resource (database connection, configuration, logger)</li>
+    <li>ចៀសវាង conflict ពី instances ច្រើន</li>
+    <li>Global access point ងាយស្រួល</li>
+  </ul>
+  <div class="example-box"><strong>ឧទាហរណ៍:</strong> Database Connection Pool — System ទាំងមូលប្រើ connection pool ១ ។ Logger — logs ទាំងអស់ត្រូវ route ទៅ file ១ ។ Configuration Manager — settings ១ shared ជាមួយ app</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៥ — ស្ថានភាពពិតក្នុងជីវភាព</div>
+  <p>ក្នុងរដ្ឋ: President ១ , ព្រះមហាក្សត្រ ១ → មិនអាចមាន instance ២ ។ ក្នុង computer: OS မွStorage Manager ១ , Printer Spooler ១ (ដើម្បីចៀស conflict)</p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៦ — គោលបំណង និងការប្រើប្រាស់</div>
+  <div class="highlight">Singleton Pattern: constructor ជា private, instance ជា static private, getInstance() ជា static public ។ Thread-safe version ត្រូវ synchronized ឬ double-checked locking</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៧ — ឈ្មោះ Pattern សម្រាប់ "ធានា instance តែ ១"</div>
+  <p>→ <strong>Singleton Pattern</strong></p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៨ — UML Class Diagram</div>
+  <div class="uml-wrap" id="uml-singleton"></div>
+  <h3>Players (អ្នកដើរតួ)</h3>
+  <table class="players-table">
+    <tr><th>អ្នកដើរតួ</th><th>តួនាទី</th></tr>
+    <tr><td>Singleton</td><td>Class តែមួយ ។ Private constructor, static instance, public getInstance()</td></tr>
+    <tr><td>Client</td><td>ហៅ getInstance() ទទួល instance ។ មិនអាច new Singleton() ផ្ទាល់</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- STRATEGY -->
+<div id="tab-strategy" class="section">
+<div class="card">
+  <span class="badge badge-behavioral">Behavioral Pattern</span>
+  <h2>Strategy Pattern</h2>
+  <div class="q-label">សំណួរ ៤ — ផលប្រយោជន៍ក្នុងការបង្កើត Objects</div>
+  <p>Strategy Pattern ឱ្យ define family of algorithms, encapsulate them, ហើយ interchangeable ។ ផលប្រយោជន៍:</p>
+  <ul>
+    <li>ផ្លាស់ប្ដូរ algorithm នៅ runtime ដោយ dynamic</li>
+    <li>ចៀសវាង if-else/switch ធំ</li>
+    <li>Open/Closed Principle — add strategy ថ្មី ដោយ class ដើមមិនប្ដូរ</li>
+  </ul>
+  <div class="example-box"><strong>ឧទាហរណ៍:</strong> Payment system: CreditCard, PayPal, Bitcoin ជា strategies ខុសៗគ្នា → Context (Order) ហៅ <code>pay()</code> ទៅ strategy ណាដែល selected ដោយ user</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៥ — ស្ថានភាពពិតក្នុងជីវភាព</div>
+  <p>ការ navigate: Google Maps ឱ្យជ្រើស "by car", "by walking", "by transit" → Strategy ផ្ដល់ algorithm route ផ្ទេ ។ ការ sort: QuickSort, MergeSort, BubbleSort → Strategy ជ្រើសតាម data size</p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៦ — គោលបំណង និងការប្រើប្រាស់</div>
+  <div class="highlight">Strategy Pattern encapsulate algorithms ក្នុង separate classes ហើយ delegate execution ទៅ strategy object ។ Context class មិន implement algorithm — វា delegates</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៧ — ឈ្មោះ Pattern សម្រាប់ "ជ្រើស algorithm នៅ runtime"</div>
+  <p>→ <strong>Strategy Pattern</strong></p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៨ — UML Class Diagram</div>
+  <div class="uml-wrap" id="uml-strategy"></div>
+  <h3>Players (អ្នកដើរតួ)</h3>
+  <table class="players-table">
+    <tr><th>អ្នកដើរតួ</th><th>តួនាទី</th></tr>
+    <tr><td>Strategy (interface)</td><td>កំណត់ interface ដែល algorithms ទាំងអស់ implement</td></tr>
+    <tr><td>ConcreteStrategy</td><td>Implement algorithm ជាក់លាក់ (A, B, C)</td></tr>
+    <tr><td>Context</td><td>រក្សា reference ទៅ Strategy ។ ហៅ executeStrategy() delegate ទៅ strategy</td></tr>
+    <tr><td>Client</td><td>បង្កើត strategy ហើយ inject ទៅ context</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- CHAIN OF RESPONSIBILITY -->
+<div id="tab-chain" class="section">
+<div class="card">
+  <span class="badge badge-behavioral">Behavioral Pattern</span>
+  <h2>Chain of Responsibility Pattern</h2>
+  <div class="q-label">សំណួរ ៤ — ផលប្រយោជន៍ក្នុងការបង្កើត Objects</div>
+  <p>Chain of Responsibility ឱ្យ pass request តាម chain នៃ handlers ។ ផលប្រយោជន៍:</p>
+  <ul>
+    <li>Decouple sender ចេញពី receiver</li>
+    <li>Handler ច្រើន អាច process request ដោយ flexible</li>
+    <li>ងាយស្រួល add/remove handlers</li>
+  </ul>
+  <div class="example-box"><strong>ឧទាហរណ៍:</strong> IT support: User ≤ Level 1 → Team Lead → Manager → Director ។ Request ដែល L1 handle មិនបាន pass ទៅ L2 ...</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៥ — ស្ថានភាពពិតក្នុងជីវភាព</div>
+  <p>ក្នុងធនាគារ: ការ approve loan: Branch Manager ≤ $10K → Regional → HQ ។ ក្នុង web: HTTP middleware chain (authentication → logging → rate limiting → routing)</p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៦ — គោលបំណង និងការប្រើប្រាស់</div>
+  <div class="highlight">Chain of Responsibility Pattern: Handler ម្នាក់ handle request ឬ pass ទៅ next handler ។ Client មិនចាំបាច់ដឹង handler ណានឹង handle request</div>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៧ — ឈ្មោះ Pattern សម្រាប់ "ចូរ request តាម chain"</div>
+  <p>→ <strong>Chain of Responsibility Pattern</strong></p>
+  <div class="q-label" style="margin-top:14px">សំណួរ ៨ — UML Class Diagram</div>
+  <div class="uml-wrap" id="uml-chain"></div>
+  <h3>Players (អ្នកដើរតួ)</h3>
+  <table class="players-table">
+    <tr><th>អ្នកដើរតួ</th><th>តួនាទី</th></tr>
+    <tr><td>Handler (abstract)</td><td>កំណត់ interface ហើយ hold reference ទៅ next handler</td></tr>
+    <tr><td>ConcreteHandler</td><td>Handle request ខ្លួន ឬ pass ទៅ next</td></tr>
+    <tr><td>Client</td><td>ផ្ញើ request ទៅ handler ដំបូងក្នុង chain</td></tr>
+  </table>
+</div>
+</div>
+
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    const tabs = ['overview','decorator','composite','adapter','prototype','singleton','strategy','chain'];
+    t.classList.toggle('active', tabs[i]===name);
+  });
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('tab-'+name);
+  if(sec) sec.classList.add('active');
+  renderUML(name);
+}
+
+const diagrams = {
+  decorator: `classDiagram
+    class Component {
+        <<interface>>
+        +operation() String
+    }
+    class ConcreteComponent {
+        +operation() String
+    }
+    class Decorator {
+        <<abstract>>
+        -component: Component
+        +Decorator(c: Component)
+        +operation() String
+    }
+    class MilkDecorator {
+        +operation() String
+    }
+    class SugarDecorator {
+        +operation() String
+    }
+    Component <|.. ConcreteComponent
+    Component <|.. Decorator
+    Decorator o-- Component : wraps
+    Decorator <|-- MilkDecorator
+    Decorator <|-- SugarDecorator`,
+
+  composite: `classDiagram
+    class Component {
+        <<interface>>
+        +operation()
+        +add(c: Component)
+        +remove(c: Component)
+    }
+    class Leaf {
+        +operation()
+    }
+    class Composite {
+        -children: List~Component~
+        +operation()
+        +add(c: Component)
+        +remove(c: Component)
+    }
+    class Client {
+        +doSomething()
+    }
+    Component <|.. Leaf
+    Component <|.. Composite
+    Composite o-- Component : contains
+    Client --> Component`,
+
+  adapter: `classDiagram
+    class Target {
+        <<interface>>
+        +request() String
+    }
+    class Client {
+        +doWork(t: Target)
+    }
+    class Adaptee {
+        +specificRequest() String
+    }
+    class Adapter {
+        -adaptee: Adaptee
+        +request() String
+    }
+    Target <|.. Adapter
+    Adapter --> Adaptee : delegates
+    Client --> Target`,
+
+  prototype: `classDiagram
+    class Prototype {
+        <<interface>>
+        +clone() Prototype
+    }
+    class ConcretePrototype1 {
+        -field1: String
+        +clone() Prototype
+    }
+    class ConcretePrototype2 {
+        -field2: int
+        +clone() Prototype
+    }
+    class Client {
+        +operation()
+    }
+    Prototype <|.. ConcretePrototype1
+    Prototype <|.. ConcretePrototype2
+    Client --> Prototype : uses clone()`,
+
+  singleton: `classDiagram
+    class Singleton {
+        -instance: Singleton
+        -Singleton()
+        +getInstance() Singleton
+        +businessLogic()
+    }
+    class Client {
+        +main()
+    }
+    Client --> Singleton : getInstance()
+    Singleton --> Singleton : instance`,
+
+  strategy: `classDiagram
+    class Strategy {
+        <<interface>>
+        +execute(data: int) int
+    }
+    class ConcreteStrategyA {
+        +execute(data: int) int
+    }
+    class ConcreteStrategyB {
+        +execute(data: int) int
+    }
+    class ConcreteStrategyC {
+        +execute(data: int) int
+    }
+    class Context {
+        -strategy: Strategy
+        +setStrategy(s: Strategy)
+        +executeStrategy(data: int) int
+    }
+    class Client {
+        +main()
+    }
+    Strategy <|.. ConcreteStrategyA
+    Strategy <|.. ConcreteStrategyB
+    Strategy <|.. ConcreteStrategyC
+    Context o-- Strategy
+    Client --> Context`,
+
+  chain: `classDiagram
+    class Handler {
+        <<abstract>>
+        -nextHandler: Handler
+        +setNext(h: Handler) Handler
+        +handle(request: int) String
+    }
+    class ConcreteHandlerA {
+        +handle(request: int) String
+    }
+    class ConcreteHandlerB {
+        +handle(request: int) String
+    }
+    class ConcreteHandlerC {
+        +handle(request: int) String
+    }
+    class Client {
+        +main()
+    }
+    Handler <|-- ConcreteHandlerA
+    Handler <|-- ConcreteHandlerB
+    Handler <|-- ConcreteHandlerC
+    Handler o-- Handler : next
+    Client --> Handler`
+};
+
+let rendered = {};
+function renderUML(tabName) {
+  const key = tabName;
+  if (!diagrams[key] || rendered[key]) return;
+  const el = document.getElementById('uml-'+key);
+  if (!el) return;
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: dark ? 'dark' : 'default',
+    fontFamily: 'var(--font-sans,"Segoe UI",sans-serif)',
+    fontSize: 13
+  });
+  mermaid.render('mermaid-'+key, diagrams[key]).then(({svg}) => {
+    el.innerHTML = svg;
+    rendered[key] = true;
+  }).catch(e => { el.innerHTML = '<p style="color:var(--color-text-secondary);font-size:13px">Error rendering diagram</p>'; });
+}
+renderUML('overview');
+</script>
+</body>
+</html>
